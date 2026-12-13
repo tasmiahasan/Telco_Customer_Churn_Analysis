@@ -5,7 +5,7 @@ import plotly.express as px
 st.set_page_config(page_title="Telco Churn Dashboard", layout="wide")
 st.title("Telco Customer Churn Dashboard")
 
-df = pd.read_csv("telco_churn.csv")
+df = pd.read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")
 df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
 df = df.dropna(subset=["TotalCharges"]).drop_duplicates()
 df["ChurnFlag"] = (df["Churn"] == "Yes").astype(int)
